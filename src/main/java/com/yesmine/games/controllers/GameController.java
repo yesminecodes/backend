@@ -113,22 +113,21 @@ public class GameController {
     }
 
     @RequestMapping("/updateGame")
-    public String updateGame(@ModelAttribute("Game") GameDTO gameDTO,
-                             @RequestParam("date") String date,
+    public String updateGame(@Valid @ModelAttribute("Game") GameDTO gameDTO,
+                             BindingResult bindingResult,
                              @RequestParam(name="page", defaultValue="0") int page,
                              @RequestParam(name="size", defaultValue="5") int size,
-                             ModelMap modelMap) throws ParseException {
-        SimpleDateFormat dateformat = new SimpleDateFormat("yyyy-MM-dd");
-        gameDTO.setDateCreation(dateformat.parse(date));
+                             ModelMap modelMap) {
+
+        if (bindingResult.hasErrors()) {
+            List<Type> types = gameService.getAllTypes();
+            modelMap.addAttribute("Types", types);
+            modelMap.addAttribute("mode", "edit");
+            return "formGame"; // Returns to form instead of crashing
+        }
+
         gameService.updateGame(gameDTO);
-        Page<GameDTO> games = gameService.getAllGamesParPage(page, size);
-        modelMap.addAttribute("Games", games);
-        modelMap.addAttribute("pages", new int[games.getTotalPages()]);
-        modelMap.addAttribute("currentPage", page);
-        modelMap.addAttribute("size", size);
-        modelMap.addAttribute("isAdmin", isAdmin());
-        addSecurityAttributes(modelMap);
-        return "listeGames";
+        return "redirect:/ListeGames?page=" + page + "&size=" + size;
     }
 
     private boolean isAdmin() {
