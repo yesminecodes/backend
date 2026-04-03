@@ -22,8 +22,6 @@ public class Game {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @PastOrPresent
     private Date dateCreation;
-    @ManyToOne
-    private Type type;
 
 
     public Game() {
@@ -60,13 +58,6 @@ public class Game {
     public void setDateCreation(Date dateCreation) {
         this.dateCreation = dateCreation;
     }
-    public Type getType() {
-        return type;
-    }
-    public void setType(Type Type) {
-        this.type = Type;
-    }
-
 
     @Override
     public String toString() {

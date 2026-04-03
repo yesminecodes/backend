@@ -93,7 +93,7 @@ class GamesApplicationTests {
         }
     }*/
 
-    @Test
+    /*@Test
     public void findByTypeIdType()
     {
         List<Game> games = gameRepository.findByTypeIdType(8L);
@@ -101,7 +101,7 @@ class GamesApplicationTests {
         {
             System.out.println(g);
         }
-    }
+    }*/
 
     @Test
     public void testfindByOrderByNomGameAsc()

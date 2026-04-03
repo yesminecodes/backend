@@ -32,6 +32,4 @@ public class GameDTO {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     @PastOrPresent(message = "La date ne peut pas être dans le futur")
     private Date dateCreation;
-
-    private Type type;
 }

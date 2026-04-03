@@ -9,7 +9,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
-@CrossOrigin
+@CrossOrigin(origins = "http://localhost:4200", allowedHeaders = "*", maxAge = 3600)
 public class GameRESTController {
 
     private final GameService gameService;
@@ -49,8 +49,4 @@ public class GameRESTController {
         gameService.deleteGameById(id);
     }
 
-    @GetMapping("/prodscat/{idType}")
-    public List<GameDTO> getGamesByTypeId(@PathVariable Long idType) {
-        return gameService.findByTypeIdType(idType);
-    }
 }

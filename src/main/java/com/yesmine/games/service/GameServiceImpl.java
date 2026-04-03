@@ -2,9 +2,7 @@ package com.yesmine.games.service;
 
 import com.yesmine.games.dto.GameDTO;
 import com.yesmine.games.model.Game;
-import com.yesmine.games.model.Type;
 import com.yesmine.games.repos.GameRepository;
-import com.yesmine.games.repos.TypeRepository;
 import org.modelmapper.ModelMapper;
 import org.modelmapper.convention.MatchingStrategies;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,13 +17,10 @@ import java.util.stream.Collectors;
 public class GameServiceImpl implements GameService {
 
     @Autowired
-    ModelMapper modelMapper;
-
-    @Autowired
     GameRepository gameRepository;
 
     @Autowired
-    TypeRepository typeRepository;
+    ModelMapper modelMapper;
 
     @Override
     public GameDTO saveGame(GameDTO g) {
@@ -87,20 +82,6 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public List<GameDTO> findByType(Type type) {
-        return gameRepository.findByType(type).stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
-    }
-
-    @Override
-    public List<GameDTO> findByTypeIdType(Long id) {
-        return gameRepository.findByTypeIdType(id).stream()
-                .map(this::convertEntityToDto)
-                .collect(Collectors.toList());
-    }
-
-    @Override
     public List<GameDTO> findByOrderByNomGameAsc() {
         return gameRepository.findByOrderByNomGameAsc().stream()
                 .map(this::convertEntityToDto)
@@ -112,11 +93,6 @@ public class GameServiceImpl implements GameService {
         return gameRepository.trierGamesNomsPrix().stream()
                 .map(this::convertEntityToDto)
                 .collect(Collectors.toList());
-    }
-
-    @Override
-    public List<Type> getAllTypes() {
-        return typeRepository.findAll();
     }
 
     @Override
@@ -133,11 +109,6 @@ public class GameServiceImpl implements GameService {
         game.setNomGame(gameDTO.getNomGame());
         game.setPrixGame(gameDTO.getPrixGame());
         game.setDateCreation(gameDTO.getDateCreation());
-        game.setType(gameDTO.getType());
-        if (gameDTO.getType() != null && gameDTO.getType().getIdType() != null) {
-            Type type = typeRepository.findById(gameDTO.getType().getIdType()).orElse(null);
-            game.setType(type);
-        }
         return game;
     }
 }
